@@ -4,91 +4,280 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>عصابة الفرغلي للمشويات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
-      <h1>🔥 عصابة الفرغلي للمشويات 🔥</h1>
-      <a href="#home">الرئيسية</a>
-      <a href="#menu">المنيو</a>
-      <a href="#recipes">خلطات العصابة</a>
-      <a href="#contact">اطلب أو اسأل</a>
+      <div class="header-brand">
+        <svg
+          class="svg-pepper svg-pepper-sway"
+          viewBox="0 0 64 64"
+          width="42"
+          height="42"
+          aria-hidden="true"
+        >
+          <path
+            d="M42 12c4-5 10-7 14-5-2 4-5 7-9 9"
+            fill="none"
+            stroke="#a8df65"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M39 14c7 2 11 10 8 21-4 13-16 22-31 23-4 0-6-3-3-6 9-7 15-16 17-27 1-7 4-12 9-11z"
+            fill="#57c443"
+            stroke="#153819"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M37 20c-2 8-6 17-13 24"
+            fill="none"
+            stroke="#b7ef7d"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+        </svg>
+        <h1>🔥 عصابة الفرغلي للمشويات 🔥</h1>
+        <svg
+          class="svg-pepper svg-pepper-sway-alt"
+          viewBox="0 0 64 64"
+          width="42"
+          height="42"
+          aria-hidden="true"
+        >
+          <path
+            d="M42 12c4-5 10-7 14-5-2 4-5 7-9 9"
+            fill="none"
+            stroke="#a8df65"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M39 14c7 2 11 10 8 21-4 13-16 22-31 23-4 0-6-3-3-6 9-7 15-16 17-27 1-7 4-12 9-11z"
+            fill="#57c443"
+            stroke="#153819"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M37 20c-2 8-6 17-13 24"
+            fill="none"
+            stroke="#b7ef7d"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+      <nav aria-label="التنقل الرئيسي">
+        <a href="#home">الرئيسية</a>
+        <a href="#peppers">صور الفلفل الأخضر</a>
+        <a href="#menu">المنيو</a>
+        <a href="#recipes">خلطات العصابة</a>
+        <a href="#contact">اطلب أو اسأل</a>
+      </nav>
     </header>
 
     <main>
       <section id="home">
-        <h2 id="welcomeText">أهلاً بيك في عصابة الفرغلي!</h2>
-        <h3>مشويات على الفحم، تتبيلة سرية، وطعم ميتنسيش.</h3>
-        <h3 class="fire-image">🔥</h3>
-        <h3>الفحم مولّع... والمزاج أخضر 🌶️</h3>
-        <button id="discoverBtn" type="button">اكتشف منيو العصابة</button>
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <h2 id="welcomeText">أهلاً بيك في عصابة الفرغلي!</h2>
+            <h3>مشويات على الفحم، تتبيلة سرية، وطعم ميتنسيش.</h3>
+            <div class="hero-badges">
+              <div class="fire-image" aria-hidden="true">🔥</div>
+              <svg
+                class="hero-pepper-badge"
+                viewBox="0 0 80 80"
+                width="120"
+                height="120"
+                aria-label="فلفل أخضر متحرك"
+              >
+                <path
+                  d="M52 14c5-6 12-9 18-6-3 5-7 9-12 11"
+                  fill="none"
+                  stroke="#276e30"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M48 17c9 3 14 13 10 27-5 16-20 27-39 29-5 1-8-4-4-8 11-9 19-20 22-34 1-9 5-16 11-14z"
+                  fill="#3ea639"
+                  stroke="#17441d"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M45 25c-3 10-8 21-17 30"
+                  fill="none"
+                  stroke="#a8df65"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>الفحم مولّع... والمزاج أخضر 🌶️</h3>
+            <div class="hero-actions">
+              <button id="discoverBtn" type="button">اكتشف منيو العصابة</button>
+              <a class="btn-secondary" href="#peppers">شاهد صور الفلفل الأخضر</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-pepper-frame">
+              <img
+                src="images/green-pepper-hero.jpg"
+                alt="فلفل أخضر بلدي طازج ومغسول بقطرات المياه بجانب جمر الفحم"
+              />
+              <span class="pepper-pill">فلفل بلدي طازج 100%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="peppers">
+        <h2>صور الفلفل الأخضر على أصوله</h2>
+        <h3>فلفل أخضر طازج ومشوي على الفحم بأنميشن حي يفتح النفس</h3>
+
+        <div class="pepper-controls">
+          <button id="spiceBoostBtn" type="button">
+            حرك صور الفلفل الأخضر 🌿
+          </button>
+        </div>
+
+        <div class="pepper-gallery" id="pepperGallery">
+          <article class="pepper-card" tabindex="0">
+            <div class="pepper-card-inner">
+              <div class="pepper-img-wrap">
+                <img
+                  src="images/green-pepper-hero.jpg"
+                  alt="قرون فلفل أخضر حار طازجة بقطرات الندى أمام نار الفحم"
+                  loading="lazy"
+                />
+                <span class="pepper-tag">طازج من الغيط</span>
+              </div>
+              <div class="pepper-card-body">
+                <h4>فلفل أخضر بلدي حار</h4>
+                <h5>طعم مقرمش وريحة تفتح النفس مع كل لقمة مشويات.</h5>
+              </div>
+            </div>
+          </article>
+
+          <article class="pepper-card" tabindex="0">
+            <div class="pepper-card-inner">
+              <div class="pepper-img-wrap">
+                <img
+                  src="images/grilled-green-pepper.jpg"
+                  alt="فلفل أخضر مشوي على شواية الفحم مع الملح والأعشاب"
+                  loading="lazy"
+                />
+                <span class="pepper-tag">مشوي على الفحم</span>
+              </div>
+              <div class="pepper-card-body">
+                <h4>فلفل أخضر مشوي بالملح</h4>
+                <h5>متشوح على جمر الفحم مع رشة ملح خشن وأعشاب خضراء.</h5>
+              </div>
+            </div>
+          </article>
+
+          <article class="pepper-card" tabindex="0">
+            <div class="pepper-card-inner">
+              <div class="pepper-img-wrap">
+                <img
+                  src="images/green-pepper-daqqa.jpg"
+                  alt="دقة الفلفل الأخضر بالثوم والليمون وسط قرون الفلفل الطازجة"
+                  loading="lazy"
+                />
+                <span class="pepper-tag">خلطة العصابة</span>
+              </div>
+              <div class="pepper-card-body">
+                <h4>دقة الفلفل الأخضر السرية</h4>
+                <h5>فلفل أخضر مفروم مع ثوم وليمون وزيت زيتون جنب الكباب.</h5>
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section id="menu">
         <h2>منيو العصابة</h2>
         <h3>اختار أكلك وسيب الباقي على الفرغلي</h3>
 
-        <section>
-          <h3>🍖 مشويات اللحوم</h3>
-          <ul>
-            <li>
-              <h4>كباب فرغلي</h4>
-              <h5>قطع لحم متبلة ومشوية على الفحم.</h5>
-            </li>
-            <li>
-              <h4>كفتة العصابة</h4>
-              <h5>كفتة بتتبيلة الفرغلي الخاصة.</h5>
-            </li>
-            <li>
-              <h4>ريش مشوية</h4>
-              <h5>ريش ضاني متحمرة على الفحم.</h5>
-            </li>
-            <li>
-              <h4>طرب بلدي</h4>
-              <h5>طرب مشوي بطعم الفحم الأصيل.</h5>
-            </li>
-          </ul>
-        </section>
+        <div class="menu-grid">
+          <section class="menu-card">
+            <div class="menu-card-inner">
+              <h3>🍖 مشويات اللحوم</h3>
+              <ul>
+                <li>
+                  <h4>كباب فرغلي</h4>
+                  <h5>قطع لحم متبلة ومشوية على الفحم.</h5>
+                </li>
+                <li>
+                  <h4>كفتة العصابة</h4>
+                  <h5>كفتة بتتبيلة الفرغلي الخاصة.</h5>
+                </li>
+                <li>
+                  <h4>ريش مشوية</h4>
+                  <h5>ريش ضاني متحمرة على الفحم.</h5>
+                </li>
+                <li>
+                  <h4>طرب بلدي</h4>
+                  <h5>طرب مشوي بطعم الفحم الأصيل.</h5>
+                </li>
+              </ul>
+            </div>
+          </section>
 
-        <section>
-          <h3>🍗 مشويات الفراخ</h3>
-          <ul>
-            <li>
-              <h4>شيش طاووق</h4>
-              <h5>مكعبات فراخ بتتبيلة الزبادي والبهارات.</h5>
-            </li>
-            <li>
-              <h4>فرخة على الفحم</h4>
-              <h5>فراخ متبلة ومشوية لحد ما تاخد لون دهبي.</h5>
-            </li>
-            <li>
-              <h4>أوراك مشوية</h4>
-              <h5>أوراك فراخ طرية ومليانة طعم.</h5>
-            </li>
-          </ul>
-        </section>
+          <section class="menu-card">
+            <div class="menu-card-inner">
+              <h3>🍗 مشويات الفراخ</h3>
+              <ul>
+                <li>
+                  <h4>شيش طاووق</h4>
+                  <h5>مكعبات فراخ بتتبيلة الزبادي والبهارات.</h5>
+                </li>
+                <li>
+                  <h4>فرخة على الفحم</h4>
+                  <h5>فراخ متبلة ومشوية لحد ما تاخد لون دهبي.</h5>
+                </li>
+                <li>
+                  <h4>أوراك مشوية</h4>
+                  <h5>أوراك فراخ طرية ومليانة طعم.</h5>
+                </li>
+              </ul>
+            </div>
+          </section>
 
-        <section>
-          <h3>🥗 المقبلات والإضافات</h3>
-          <ul>
-            <li>
-              <h4>طحينة الفرغلي</h4>
-              <h5>طحينة كريمي بلمسة ليمون.</h5>
-            </li>
-            <li>
-              <h4>سلطة خضراء</h4>
-              <h5>خضار طازة وفلفل أخضر.</h5>
-            </li>
-            <li>
-              <h4>بابا غنوج</h4>
-              <h5>بتنجان مشوي بطعم الفحم.</h5>
-            </li>
-            <li>
-              <h4>عيش بلدي ومخلل</h4>
-              <h5>الرفيق الأساسي لكل وجبة.</h5>
-            </li>
-          </ul>
-        </section>
+          <section class="menu-card">
+            <div class="menu-card-inner">
+              <h3>🥗 المقبلات والإضافات</h3>
+              <ul>
+                <li>
+                  <h4>طحينة الفرغلي</h4>
+                  <h5>طحينة كريمي بلمسة ليمون.</h5>
+                </li>
+                <li>
+                  <h4>سلطة خضراء</h4>
+                  <h5>خضار طازة وفلفل أخضر.</h5>
+                </li>
+                <li>
+                  <h4>بابا غنوج</h4>
+                  <h5>بتنجان مشوي بطعم الفحم.</h5>
+                </li>
+                <li>
+                  <h4>عيش بلدي ومخلل</h4>
+                  <h5>الرفيق الأساسي لكل وجبة.</h5>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
       </section>
 
       <section id="recipes">
@@ -109,19 +298,76 @@
               لحد ما تستوي.
             </h5>
           </li>
-          <li>
-            <h4>دقة الفلفل الأخضر</h4>
-            <h5>
-              فلفل أخضر، ثوم، ليمون، وكمون. تتفرم المكونات وتتقدم جنب المشويات.
-            </h5>
+          <li class="recipe-green-highlight">
+            <div class="recipe-with-thumb">
+              <img
+                src="images/green-pepper-daqqa.jpg"
+                alt="طبق دقة الفلفل الأخضر"
+                loading="lazy"
+              />
+              <div>
+                <h4>دقة الفلفل الأخضر</h4>
+                <h5>
+                  فلفل أخضر، ثوم، ليمون، وكمون. تتفرم المكونات وتتقدم جنب المشويات.
+                </h5>
+              </div>
+            </div>
           </li>
         </ol>
       </section>
 
       <aside>
-        <h2>سر العصابة 🌶️</h2>
-        <h3>الفلفل الأخضر والفحم المظبوط هما بداية الحكاية!</h3>
-        <h3>كل أكلة بتتعمل بحب وعلى أصولها.</h3>
+        <div class="aside-inner">
+          <svg
+            class="svg-pepper svg-pepper-sway"
+            viewBox="0 0 64 64"
+            width="48"
+            height="48"
+            aria-hidden="true"
+          >
+            <path
+              d="M42 12c4-5 10-7 14-5-2 4-5 7-9 9"
+              fill="none"
+              stroke="#c5f289"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M39 14c7 2 11 10 8 21-4 13-16 22-31 23-4 0-6-3-3-6 9-7 15-16 17-27 1-7 4-12 9-11z"
+              fill="#7be05c"
+              stroke="#123015"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div>
+            <h2>سر العصابة 🌶️</h2>
+            <h3>الفلفل الأخضر والفحم المظبوط هما بداية الحكاية!</h3>
+            <h3>كل أكلة بتتعمل بحب وعلى أصولها.</h3>
+          </div>
+          <svg
+            class="svg-pepper svg-pepper-sway-alt"
+            viewBox="0 0 64 64"
+            width="48"
+            height="48"
+            aria-hidden="true"
+          >
+            <path
+              d="M42 12c4-5 10-7 14-5-2 4-5 7-9 9"
+              fill="none"
+              stroke="#c5f289"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M39 14c7 2 11 10 8 21-4 13-16 22-31 23-4 0-6-3-3-6 9-7 15-16 17-27 1-7 4-12 9-11z"
+              fill="#7be05c"
+              stroke="#123015"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
       </aside>
 
       <section id="contact">
