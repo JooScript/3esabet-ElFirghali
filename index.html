@@ -130,12 +130,58 @@
           </div>
 
           <div class="hero-visual">
-            <div class="hero-pepper-frame">
-              <img
-                src="images/green-pepper-hero.jpg"
-                alt="فلفل أخضر بلدي طازج ومغسول بقطرات المياه بجانب جمر الفحم"
-              />
-              <span class="pepper-pill">فلفل بلدي طازج 100%</span>
+            <div class="hero-3d-stage" id="hero3dStage">
+              <canvas
+                id="grill3dCanvas"
+                aria-label="نموذج ثلاثي الأبعاد لشواية الفحم والمشويات والفلفل الأخضر"
+              ></canvas>
+
+              <div class="hero-3d-hud">
+                <span class="grill-drag-hint" id="grillDragHint">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                    <path d="M12 12l8-4.5" />
+                    <path d="M12 12v9" />
+                    <path d="M12 12L4 7.5" />
+                  </svg>
+                  اسحب للتدوير 3D
+                </span>
+
+                <div class="grill-controls">
+                  <button
+                    id="stokeGrillBtn"
+                    class="grill-hud-btn"
+                    type="button"
+                    aria-pressed="false"
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-2-5-2-8 2 1 5 4 5 8a9 9 0 1 1-18 0c0-4 3-7 9-10z" />
+                    </svg>
+                    <span class="btn-label">أشعل الفحم</span>
+                  </button>
+
+                  <button
+                    id="resetGrillBtn"
+                    class="grill-hud-btn grill-hud-btn-icon"
+                    type="button"
+                    aria-label="إعادة ضبط زاوية المشهد"
+                    title="إعادة ضبط الزاوية"
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                      <path d="M3 3v5h5" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-3d-fallback">
+                <img
+                  src="images/green-pepper-hero.jpg"
+                  alt="فلفل أخضر بلدي طازج ومغسول بقطرات المياه بجانب جمر الفحم"
+                />
+                <span class="pepper-pill">فلفل بلدي طازج 100%</span>
+              </div>
             </div>
           </div>
         </div>
@@ -152,53 +198,119 @@
         </div>
 
         <div class="pepper-gallery" id="pepperGallery">
-          <article class="pepper-card" tabindex="0">
-            <div class="pepper-card-inner">
-              <div class="pepper-img-wrap">
-                <img
-                  src="images/green-pepper-hero.jpg"
-                  alt="قرون فلفل أخضر حار طازجة بقطرات الندى أمام نار الفحم"
-                  loading="lazy"
-                />
-                <span class="pepper-tag">طازج من الغيط</span>
-              </div>
-              <div class="pepper-card-body">
-                <h4>فلفل أخضر بلدي حار</h4>
-                <h5>طعم مقرمش وريحة تفتح النفس مع كل لقمة مشويات.</h5>
+          <article class="pepper-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="pepper-card-tilt">
+              <div class="pepper-card-flipper">
+                <div class="pepper-card-face pepper-card-front">
+                  <span class="card-glare" aria-hidden="true"></span>
+                  <div class="pepper-img-wrap">
+                    <img
+                      src="images/green-pepper-hero.jpg"
+                      alt="قرون فلفل أخضر حار طازجة بقطرات الندى أمام نار الفحم"
+                      loading="lazy"
+                    />
+                    <span class="pepper-tag">طازج من الغيط</span>
+                  </div>
+                  <div class="pepper-card-body">
+                    <h4>فلفل أخضر بلدي حار</h4>
+                    <h5>طعم مقرمش وريحة تفتح النفس مع كل لقمة مشويات.</h5>
+                    <span class="flip-cue">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                      </svg>
+                      اضغط لتفاصيل الخلطة
+                    </span>
+                  </div>
+                </div>
+                <div class="pepper-card-face pepper-card-back">
+                  <span class="pepper-back-badge">اختيار العصابة</span>
+                  <h4>فلفل بلدي طازج 100%</h4>
+                  <p>يتقطف بدري الصبح ويتغسل بمياه ساقعة عشان يفضل مقرمش ولونه أخضر زاهي جنب أسياخ الكفتة.</p>
+                  <ul class="pepper-specs">
+                    <li><strong>الحرارة:</strong> متوسطة تفتح الشهية</li>
+                    <li><strong>التقديم:</strong> طازج مع عيش بلدي وطحينة</li>
+                  </ul>
+                  <span class="flip-cue flip-cue-back">اضغط للعودة للصورة</span>
+                </div>
               </div>
             </div>
           </article>
 
-          <article class="pepper-card" tabindex="0">
-            <div class="pepper-card-inner">
-              <div class="pepper-img-wrap">
-                <img
-                  src="images/grilled-green-pepper.jpg"
-                  alt="فلفل أخضر مشوي على شواية الفحم مع الملح والأعشاب"
-                  loading="lazy"
-                />
-                <span class="pepper-tag">مشوي على الفحم</span>
-              </div>
-              <div class="pepper-card-body">
-                <h4>فلفل أخضر مشوي بالملح</h4>
-                <h5>متشوح على جمر الفحم مع رشة ملح خشن وأعشاب خضراء.</h5>
+          <article class="pepper-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="pepper-card-tilt">
+              <div class="pepper-card-flipper">
+                <div class="pepper-card-face pepper-card-front">
+                  <span class="card-glare" aria-hidden="true"></span>
+                  <div class="pepper-img-wrap">
+                    <img
+                      src="images/grilled-green-pepper.jpg"
+                      alt="فلفل أخضر مشوي على شواية الفحم مع الملح والأعشاب"
+                      loading="lazy"
+                    />
+                    <span class="pepper-tag">مشوي على الفحم</span>
+                  </div>
+                  <div class="pepper-card-body">
+                    <h4>فلفل أخضر مشوي بالملح</h4>
+                    <h5>متشوح على جمر الفحم مع رشة ملح خشن وأعشاب خضراء.</h5>
+                    <span class="flip-cue">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                      </svg>
+                      اضغط لتفاصيل الخلطة
+                    </span>
+                  </div>
+                </div>
+                <div class="pepper-card-face pepper-card-back">
+                  <span class="pepper-back-badge">على جمر هادي</span>
+                  <h4>شوي الفحم الأصلي</h4>
+                  <p>يتقلب على الشبكة دقيقة من كل جنب لحد ما القشرة تاخد لسعة الشوي، وبعدين يتبهر بملح خشن وزعتر.</p>
+                  <ul class="pepper-specs">
+                    <li><strong>النكهة:</strong> مدخن ومسكر على خفيف</li>
+                    <li><strong>التقديم:</strong> مع الكباب والريش الضاني</li>
+                  </ul>
+                  <span class="flip-cue flip-cue-back">اضغط للعودة للصورة</span>
+                </div>
               </div>
             </div>
           </article>
 
-          <article class="pepper-card" tabindex="0">
-            <div class="pepper-card-inner">
-              <div class="pepper-img-wrap">
-                <img
-                  src="images/green-pepper-daqqa.jpg"
-                  alt="دقة الفلفل الأخضر بالثوم والليمون وسط قرون الفلفل الطازجة"
-                  loading="lazy"
-                />
-                <span class="pepper-tag">خلطة العصابة</span>
-              </div>
-              <div class="pepper-card-body">
-                <h4>دقة الفلفل الأخضر السرية</h4>
-                <h5>فلفل أخضر مفروم مع ثوم وليمون وزيت زيتون جنب الكباب.</h5>
+          <article class="pepper-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="pepper-card-tilt">
+              <div class="pepper-card-flipper">
+                <div class="pepper-card-face pepper-card-front">
+                  <span class="card-glare" aria-hidden="true"></span>
+                  <div class="pepper-img-wrap">
+                    <img
+                      src="images/green-pepper-daqqa.jpg"
+                      alt="دقة الفلفل الأخضر بالثوم والليمون وسط قرون الفلفل الطازجة"
+                      loading="lazy"
+                    />
+                    <span class="pepper-tag">خلطة العصابة</span>
+                  </div>
+                  <div class="pepper-card-body">
+                    <h4>دقة الفلفل الأخضر السرية</h4>
+                    <h5>فلفل أخضر مفروم مع ثوم وليمون وزيت زيتون جنب الكباب.</h5>
+                    <span class="flip-cue">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                      </svg>
+                      اضغط لتفاصيل الخلطة
+                    </span>
+                  </div>
+                </div>
+                <div class="pepper-card-face pepper-card-back">
+                  <span class="pepper-back-badge">السر الأخضر</span>
+                  <h4>دقة الفرغلي الخاصة</h4>
+                  <p>فلفل مفروم خشن مع فصوص ثوم مفرومة، عصير ليمون بلدي، رشة كمون، وشوية زيت زيتون بكر.</p>
+                  <ul class="pepper-specs">
+                    <li><strong>الحرارة:</strong> حرّاقة ومظبوطة</li>
+                    <li><strong>التقديم:</strong> تغميسة جنب الشيش طاووق والطرب</li>
+                  </ul>
+                  <span class="flip-cue flip-cue-back">اضغط للعودة للصورة</span>
+                </div>
               </div>
             </div>
           </article>
@@ -212,6 +324,7 @@
         <div class="menu-grid">
           <section class="menu-card">
             <div class="menu-card-inner">
+              <span class="card-glare" aria-hidden="true"></span>
               <h3>🍖 مشويات اللحوم</h3>
               <ul>
                 <li>
@@ -236,6 +349,7 @@
 
           <section class="menu-card">
             <div class="menu-card-inner">
+              <span class="card-glare" aria-hidden="true"></span>
               <h3>🍗 مشويات الفراخ</h3>
               <ul>
                 <li>
@@ -256,6 +370,7 @@
 
           <section class="menu-card">
             <div class="menu-card-inner">
+              <span class="card-glare" aria-hidden="true"></span>
               <h3>🥗 المقبلات والإضافات</h3>
               <ul>
                 <li>
@@ -284,21 +399,28 @@
         <h2>خلطات ووصفات العصابة</h2>
         <h3>أسرار الطعم الحلو في 3 خطوات</h3>
         <ol>
-          <li>
-            <h4>تتبيلة الفرغلي للكباب</h4>
-            <h5>
-              بصل مبشور، فلفل أسود، بهارات، ورشة ملح. تتقلب قطع اللحم في
-              التتبيلة وتتركن شوية قبل الشوي.
-            </h5>
+          <li class="recipe-step-card">
+            <span class="recipe-step-num" aria-hidden="true">1</span>
+            <div class="recipe-step-content">
+              <h4>تتبيلة الفرغلي للكباب</h4>
+              <h5>
+                بصل مبشور، فلفل أسود، بهارات، ورشة ملح. تتقلب قطع اللحم في
+                التتبيلة وتتركن شوية قبل الشوي.
+              </h5>
+            </div>
           </li>
-          <li>
-            <h4>خلطة الشيش طاووق</h4>
-            <h5>
-              زبادي، ليمون، ثوم، بابريكا، وبهارات. تتبل مكعبات الفراخ ثم تتشوي
-              لحد ما تستوي.
-            </h5>
+          <li class="recipe-step-card">
+            <span class="recipe-step-num" aria-hidden="true">2</span>
+            <div class="recipe-step-content">
+              <h4>خلطة الشيش طاووق</h4>
+              <h5>
+                زبادي، ليمون، ثوم، بابريكا، وبهارات. تتبل مكعبات الفراخ ثم تتشوي
+                لحد ما تستوي.
+              </h5>
+            </div>
           </li>
-          <li class="recipe-green-highlight">
+          <li class="recipe-step-card recipe-green-highlight">
+            <span class="recipe-step-num" aria-hidden="true">3</span>
             <div class="recipe-with-thumb">
               <img
                 src="images/green-pepper-daqqa.jpg"
@@ -373,12 +495,16 @@
       <section id="contact">
         <h2>تواصل مع العصابة</h2>
         <h3>عندك سؤال أو حابب تعرف تفاصيل المنيو؟ ابعتلنا رسالة.</h3>
-        <form>
-          <input type="text" placeholder="اسمك" />
-          <input type="text" placeholder="رقم الموبايل" />
-          <textarea placeholder="اكتب رسالتك هنا"></textarea>
-          <button id="sendButton" type="button">إرسال</button>
-        </form>
+        <div class="contact-stage">
+          <form id="contactForm" novalidate>
+            <span class="card-glare" aria-hidden="true"></span>
+            <input id="contactName" type="text" placeholder="اسمك" autocomplete="name" />
+            <input id="contactPhone" type="tel" placeholder="رقم الموبايل" autocomplete="tel" />
+            <textarea id="contactMessage" placeholder="اكتب رسالتك هنا"></textarea>
+            <button id="sendButton" type="submit">إرسال</button>
+            <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </section>
     </main>
 
@@ -388,6 +514,8 @@
       <h5>© 2026 عصابة الفرغلي - جميع الحقوق محفوظة</h5>
     </footer>
 
-    <script src="script.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+    <script defer src="grill-3d.js"></script>
+    <script defer src="script.js"></script>
   </body>
 </html>
